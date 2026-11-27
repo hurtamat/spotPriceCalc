@@ -18,7 +18,7 @@ import {
   type ZoneSpotPrices,
 } from '../api/spotPrices';
 import { ZONE_BY_ID } from '../api/zones';
-import { METHODOLOGY_PDF } from '../config/site';
+import { METHODOLOGY_URL } from '../config/site';
 import { buildDaySlots, utcOffsetLabel } from '../lib/daySlots';
 import { fixed } from '../lib/format';
 import { MOBILE_QUERY } from '../lib/media';
@@ -340,7 +340,7 @@ function Chart({
       <div className="sb-chart-tz">
         Local time in {zoneName}
         {offset ? ` (${offset})` : ''} ·{' '}
-        <a className="sb-fine-link" href={METHODOLOGY_PDF} target="_blank" rel="noopener noreferrer">
+        <a className="sb-fine-link" href={METHODOLOGY_URL} target="_blank" rel="noopener noreferrer">
           methodology
         </a>
       </div>

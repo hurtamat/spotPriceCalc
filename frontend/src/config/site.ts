@@ -47,8 +47,13 @@ export const ROUTES = {
   contact: '/contact',
 } as const;
 
-/** Opened in its own tab from the savings page and the FAQ, so it is only fetched on click. */
-export const METHODOLOGY_PDF = '/assets/SpotSteer_methodology.pdf';
+/**
+ * The Price levels lab: a static dashboard comparing the methods for labelling hours cheap / average /
+ * expensive (public/methodology, exported from the research project). Opened in its own tab from the
+ * FAQ, the price chart and the savings page. Keep the trailing slash: nginx would otherwise answer
+ * /methodology with a redirect to its internal port.
+ */
+export const METHODOLOGY_URL = '/methodology/';
 
 export type RouteKey = keyof typeof ROUTES;
 
