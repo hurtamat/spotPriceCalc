@@ -1,15 +1,14 @@
 import numpy as np
-import pandas as pd
 from fastapi import APIRouter, HTTPException
 
 from wire import PricePoint, WireModel
 
 router = APIRouter(tags=["price-zones"])
 
-# By time, not row count, so hourly and 15-minute zones both average a week.
-MA_WINDOW = "7D"
-
-# cutoff
+# Cut-off share: the cheapest ALPHA of the window's prices sit below the lower threshold, the most
+# expensive ALPHA above the upper one. The caller (SpotPriceService.ClassifyDayAsync) chooses the
+# window: the delivery day plus the day before it, so the thresholds follow the current price level
+# and a whole day rarely ends up one colour.
 ALPHA = 0.3
 
 
@@ -24,21 +23,11 @@ def price_zones(prices: list[PricePoint]) -> PriceZonesResponse:
     if not prices:
         raise HTTPException(status_code=422, detail="prices must not be empty")
 
-    ordered = sorted(prices, key=lambda p: p.from_utc)
-
-    time_series = pd.Series(
-        data=[p.eur_per_mwh for p in ordered],
-        index=[p.from_utc for p in ordered],
-    )
-    ma = time_series.rolling(MA_WINDOW, min_periods=1).mean()
-
-    residuals = time_series - ma
-
-    lower_quantile = np.quantile(residuals, ALPHA)
-    upper_quantile = np.quantile(residuals, 1 - ALPHA)
-    level = ma.iloc[-1]
+    # Plain quantiles of the window's prices: no moving average, so no lag after the price level
+    # jumps. Every slot (hourly or 15-minute) counts once; their order does not matter.
+    values = np.array([p.eur_per_mwh for p in prices], dtype=float)
 
     return PriceZonesResponse(
-        lower_quantile=round(level + lower_quantile, 2),
-        upper_quantile=round(level + upper_quantile, 2),
+        lower_quantile=round(float(np.quantile(values, ALPHA)), 2),
+        upper_quantile=round(float(np.quantile(values, 1 - ALPHA)), 2),
     )

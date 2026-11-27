@@ -19,8 +19,9 @@ Keep your supplier, keep your devices. SpotSteer is the part that decides when t
 
 - **Day-ahead prices for European bidding zones** from ENTSO-E, fetched every afternoon and
   shown on an interactive map in each zone's own local time.
-- **Every 15-minute slot classified** as cheap, average or expensive against its own zone's recent
-  history, using de-trended quantiles so an expensive week still has cheap hours.
+- **Every 15-minute slot classified** as cheap, average or expensive against its own zone's last two
+  days: the 0.3 / 0.7 quantiles of the delivery day and the day before, so the colours follow a jump
+  in the price level within a day and an expensive week still has cheap hours.
 - **A scheduling API.** Ask for "4 hours of power, finished by 06:00" and get the cheapest blocks
   back, either as one continuous run or split. The plan is committed once, never re-optimised
   mid-day, so a device never runs longer than asked.
@@ -50,7 +51,7 @@ flowchart LR
 | Component | Stack | Responsibility |
 | --- | --- | --- |
 | `spotPriceCalc/` | C#, ASP.NET Core, EF Core, Npgsql | REST API, daily ENTSO-E ingestion, scheduling, rate limiting |
-| `calc-service/` | Python, FastAPI, pandas, NumPy | Cheap / expensive cut-offs from de-trended price residuals |
+| `calc-service/` | Python, FastAPI, pandas, NumPy | Cheap / expensive cut-offs: 0.3 / 0.7 quantiles of the last two days' prices |
 | `frontend/` | React, TypeScript, Vite, MUI X Charts | Zone map, price chart, Shelly setup wizard, guides |
 | `scripts/shelly/` | Shelly mJS | On-device scheduler, minified to fit about 8 KB of script heap |
 | `infra/` | Terraform, GitHub Actions | Azure resources, OIDC deploys with no stored credentials |

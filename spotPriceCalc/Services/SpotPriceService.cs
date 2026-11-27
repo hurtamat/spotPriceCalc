@@ -21,7 +21,10 @@ public class SpotPriceService : ISpotPriceService
     // Throttle the sequential ENTSO-E calls so we don't trip their rate limits / gateway timeouts.
     private static readonly TimeSpan RequestDelay = TimeSpan.FromMilliseconds(100);
 
-    private const int QuantileWindowDays = 7;
+    // Cut-offs come from the delivery day plus the day before it: the 0.3 / 0.7 quantiles of those two
+    // market days' prices (calc-service /price-zones). Short enough that the colours follow a change in
+    // the price level within a day; a week-long window left whole days one colour after a jump.
+    private const int QuantileWindowDays = 2;
     private const int MinQuantileSamples = 12;
 
     public SpotPriceService(
@@ -136,7 +139,8 @@ public class SpotPriceService : ISpotPriceService
         return prices.Points.Count;
     }
 
-    // Stamps Green/Yellow/Red on the day's slots using cut-offs from the trailing QuantileWindowDays.
+    // Stamps Green/Yellow/Red on the day's slots using cut-offs from the trailing QuantileWindowDays
+    // (the day itself and the day before).
     private async Task ClassifyDayAsync(BiddingZone zone, DateOnly date, CancellationToken ct)
     {
         var (dayFromUtc, dayToUtc) = MarketDay.WindowUtc(date);

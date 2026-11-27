@@ -5,7 +5,7 @@ GET {{host}}/
 Accept: application/json
 
 
-### 1. Falling — ends cheap, so cut-offs sit low.
+### 1. Falling — the cut-offs are the 30th / 70th percentiles of these prices.
 POST {{host}}/price-zones
 Content-Type: application/json
 Accept: application/json
@@ -37,7 +37,7 @@ Accept: application/json
   { "fromUtc": "2026-07-24T21:00:00Z", "toUtc": "2026-07-24T22:00:00Z", "eurPerMwh": -3.18 }
 ]
 
-### 2. Rising — #1 reversed, so order matters (and the service re-sorts by fromUtc).
+### 2. Rising — #1 reversed: same prices, so the same cut-offs (order does not matter).
 POST {{host}}/price-zones
 Content-Type: application/json
 Accept: application/json
@@ -101,7 +101,7 @@ Accept: application/json
   { "fromUtc": "2026-07-24T21:00:00Z", "toUtc": "2026-07-24T22:00:00Z", "eurPerMwh": 96.0 }
 ]
 
-### 4. Tiny — 5 slots at 15 min, proves min_periods=1 works.
+### 4. Tiny — 5 slots at 15 min; any number of slots works.
 POST {{host}}/price-zones
 Content-Type: application/json
 Accept: application/json

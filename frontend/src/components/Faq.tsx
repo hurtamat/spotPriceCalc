@@ -8,12 +8,13 @@ const FAQ: { q: string; a: ReactNode; link?: { href: string; label: string } }[]
     q: 'How do you decide whether a spot price is cheap or expensive?',
     a: (
       <>
-        Every hour is scored against the historic price of that location using the moving average
-        residuals method to account for current trends. Our{' '}
+        Every hour is compared with the prices of the same day and the day before in its zone: the
+        cheapest 30 % count as cheap, the most expensive 30 % as expensive. Looking back only two days
+        keeps the colours in step with the current price level. Our{' '}
         <a className="sb-text-link" href={METHODOLOGY_URL} target="_blank" rel="noopener noreferrer">
           methodology
         </a>{' '}
-        walks through it step by step.
+        compares it with the other approaches we tested.
       </>
     ),
     //link: { href: '#how', label: 'More about how it works' },
