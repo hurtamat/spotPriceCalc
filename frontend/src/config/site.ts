@@ -55,6 +55,15 @@ export const ROUTES = {
  */
 export const METHODOLOGY_URL = '/methodology/';
 
+/**
+ * Both repos are public under MIT. index.html and public/llms.txt name them too (static files can't
+ * import this), so change all three together.
+ */
+export const REPOS = {
+  site: 'https://github.com/hurtamat/spotPriceCalc',
+  homeAssistant: 'https://github.com/hurtamat/spotprice-ha',
+} as const;
+
 export type RouteKey = keyof typeof ROUTES;
 
 /** Absolute URL for a route: canonical tags, sitemap, legal documents. */

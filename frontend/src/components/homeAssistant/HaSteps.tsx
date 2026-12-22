@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../../lib/media';
 import { CopyRow } from './CopyRow';
+import { REPOS } from '../../config/site';
 
 // my.home-assistant.io forwards to the visitor's own instance.
-const REPO_URL = 'https://github.com/hurtamat/spotprice-ha';
+const REPO_URL = REPOS.homeAssistant;
 const HACS_URL =
   'https://my.home-assistant.io/redirect/hacs_repository/?owner=hurtamat&repository=spotprice-ha&category=integration';
 const CONFIG_URL = 'https://my.home-assistant.io/redirect/config_flow_start/?domain=spotsteer';

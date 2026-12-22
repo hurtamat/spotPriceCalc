@@ -5,7 +5,8 @@ import { ROUTES, SITE } from '../config/site';
 // landing page. Left alone, every sub-page would tell Google it is a duplicate of the home page.
 const META: Record<string, { title: string; description: string }> = {
   [ROUTES.home]: {
-    title: 'SpotSteer',
+    // The name alone tells a search result nothing; index.html carries the same string.
+    title: 'SpotSteer: run your EV, boiler and heat pump on the cheapest spot-price hours',
     description:
       'See the hourly spot price for your European bidding zone, and let SpotSteer run your EV charger, boiler and heat pump in the cheap hours. Works with Home Assistant and Shelly. No new hardware.',
   },
@@ -48,6 +49,13 @@ export function usePageMeta(path: string) {
     document.title = meta?.title ?? META[ROUTES.home].title;
     setAttr('meta[name="description"]', 'content', (meta ?? META[ROUTES.home]).description);
     // An unknown path renders the landing page, so it points there rather than at itself.
-    setAttr('link[rel="canonical"]', 'href', SITE.origin + (meta ? path : ROUTES.home));
+    // index.html ships without a canonical (see the comment there), so the first run creates it.
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = SITE.origin + (meta ? path : ROUTES.home);
   }, [path]);
 }

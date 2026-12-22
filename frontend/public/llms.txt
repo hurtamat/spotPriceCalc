@@ -1,0 +1,31 @@
+# SpotSteer
+
+> SpotSteer runs household appliances (EV chargers, boilers, heat pumps) in the cheapest hours of the day-ahead electricity market, for European bidding zones. It works with Home Assistant and Shelly, so you keep your supplier and your hardware. It is free, open source under the MIT licence, and has no ads, accounts or cookies.
+
+SpotSteer is for households on a dynamic (spot-price) electricity contract who want their devices to switch on when power is cheapest without watching prices themselves. On a fixed tariff, shifting load to cheap hours saves nothing; SpotSteer only pays off once you are on a dynamic contract, which in most markets also needs a smart meter.
+
+How it works:
+
+- Day-ahead prices for European bidding zones come from ENTSO-E, fetched every afternoon and shown on a map in each zone's local time.
+- Every 15-minute slot is classified as cheap, average or expensive against its own zone's last two days (the 0.3 / 0.7 quantiles of the delivery day and the day before).
+- A device asks for, say, "4 hours of power, finished by 06:00" and gets back the cheapest blocks. The plan is fixed once and not re-optimised mid-day, so a device never runs longer than asked.
+- SpotSteer only switches a plug or relay. Appliances keep their own thermostats and safety cut-outs.
+
+## Pages
+
+- [Home: today's prices and zone map](https://spotsteer.eu/): hourly spot prices for your bidding zone and how SpotSteer uses them.
+- [Shelly setup](https://spotsteer.eu/shelly): a wizard that generates a ready-to-paste script for a Shelly plug or relay; the script runs the plan on the device itself.
+- [Home Assistant](https://spotsteer.eu/home-assistant): a custom integration installed through HACS and set up in the UI; drives any device Home Assistant controls.
+- [Savings calculator](https://spotsteer.eu/savings): estimate what spot-price automation saves a household over a year.
+- [Price levels methodology](https://spotsteer.eu/methodology/): how the cheap / expensive cut-offs were chosen, compared with the alternatives tested.
+
+## Source code
+
+- [spotPriceCalc](https://github.com/hurtamat/spotPriceCalc): the website, the price and scheduling API (ASP.NET Core), the classification service (FastAPI) and the Shelly script. MIT licence.
+- [spotprice-ha](https://github.com/hurtamat/spotprice-ha): the Home Assistant integration. MIT licence.
+
+## Optional
+
+- [Contact](https://spotsteer.eu/contact): hello@spotsteer.eu
+- [Privacy](https://spotsteer.eu/privacy)
+- [Terms](https://spotsteer.eu/terms)

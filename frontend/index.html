@@ -11,14 +11,16 @@
     <meta name="theme-color" content="#0f1418" />
     <meta name="color-scheme" content="dark" />
 
-    <!-- The tab label before React boots. usePageTitle takes over per route; this is
-         what a crawler and a cold first paint see. -->
-    <title>SpotSteer</title>
+    <!-- The tab label before React boots. usePageMeta takes over per route; this is
+         what a crawler and a cold first paint see. Keep in step with META there. -->
+    <title>SpotSteer: run your EV, boiler and heat pump on the cheapest spot-price hours</title>
     <meta
       name="description"
       content="See the hourly spot price for your European bidding zone, and let SpotSteer run your EV charger, boiler and heat pump in the cheap hours. Works with Home Assistant and Shelly. No new hardware."
     />
-    <link rel="canonical" href="https://spotsteer.eu/" />
+    <!-- No canonical here on purpose: this file is served for every route, so a fixed one would mark
+         /shelly and the rest as copies of the home page to any crawler that skips JavaScript.
+         usePageMeta adds the right one per route. -->
     
     <link rel="preconnect" href="%VITE_API_BASE_URL%" crossorigin />
     <script src="/warm.js" data-api="%VITE_API_BASE_URL%"></script>
@@ -58,6 +60,23 @@
             "url": "https://spotsteer.eu",
             "inLanguage": "en",
             "publisher": { "@id": "https://spotsteer.eu/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://spotsteer.eu/#app",
+            "name": "SpotSteer",
+            "url": "https://spotsteer.eu",
+            "description": "Free, open-source automation that runs EV chargers, boilers and heat pumps in the cheapest hours of the day-ahead electricity market, for every European bidding zone. Works with Home Assistant and Shelly.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Web, Home Assistant, Shelly",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "license": "https://opensource.org/licenses/MIT",
+            "sameAs": [
+              "https://github.com/hurtamat/spotPriceCalc",
+              "https://github.com/hurtamat/spotprice-ha"
+            ],
+            "publisher": { "@id": "https://spotsteer.eu/#organization" }
           }
         ]
       }
@@ -74,9 +93,42 @@
       crossorigin
     />
     <link rel="preload" as="image" href="/assets/backdrop.webp" fetchpriority="high" />
+
+    <!-- The #root summary below is for readers that never run JavaScript: search and AI crawlers.
+         Hidden for the first 3 s so a normal load never flashes it before React replaces it; if
+         the bundle fails, it appears. Inline style is allowed by the CSP, inline script is not. -->
+    <style>
+      .sb-static { max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 16px/1.6 system-ui, sans-serif; color: #e6ecef; background: #0f1418; animation: sb-static-show 0s 3s both; }
+      .sb-static a { color: #7fd1ae; }
+      @keyframes sb-static-show { from { visibility: hidden; } to { visibility: visible; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- createRoot replaces everything inside #root on mount. Facts only: each line here is also
+         said in the app, the FAQ or the repos. -->
+    <div id="root">
+      <main class="sb-static">
+        <h1>SpotSteer: run your home on the cheapest spot-price hours</h1>
+        <p>
+          SpotSteer shows the hourly day-ahead electricity price for every European bidding zone,
+          and runs your EV charger, boiler and heat pump in the cheapest hours. It works with
+          Home Assistant and Shelly, so you keep your supplier and your hardware. It is free, open
+          source under the MIT licence, and has no ads, accounts or cookies. To save money you
+          need a dynamic (spot-price) electricity contract.
+        </p>
+        <ul>
+          <li><a href="/shelly">Shelly setup</a>: a ready-to-paste script that switches a Shelly plug or relay on in the cheapest hours.</li>
+          <li><a href="/home-assistant">Home Assistant integration</a>: drive any device Home Assistant controls from spot prices, installed through HACS.</li>
+          <li><a href="/savings">Savings calculator</a>: estimate what shifting appliances to cheap hours saves your household in a year.</li>
+        </ul>
+        <p>
+          Source code:
+          <a href="https://github.com/hurtamat/spotPriceCalc">spotPriceCalc</a> (the website and price service) and
+          <a href="https://github.com/hurtamat/spotprice-ha">spotprice-ha</a> (the Home Assistant integration).
+          Contact: <a href="/contact">hello@spotsteer.eu</a>.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

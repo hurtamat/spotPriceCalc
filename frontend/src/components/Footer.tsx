@@ -1,5 +1,5 @@
 import { BrandWord } from './BrandMark';
-import { SITE, ROUTES } from '../config/site';
+import { SITE, ROUTES, REPOS } from '../config/site';
 
 export function Footer() {
   return (
@@ -18,6 +18,10 @@ export function Footer() {
           </a>
           <a className="sb-footer-link" href={ROUTES.contact}>
             Contact
+          </a>
+          {/* Said in plain view as well as in the JSON-LD, which must match visible text. */}
+          <a className="sb-footer-link" href={REPOS.site} target="_blank" rel="noopener noreferrer">
+            Open source (MIT)
           </a>
         </span>
       </div>
