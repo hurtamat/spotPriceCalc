@@ -25,6 +25,11 @@ const META: Record<string, { title: string; description: string }> = {
     description:
       'Drive any device Home Assistant controls from day-ahead spot prices. Keep your supplier, keep your hardware, install the integration through HACS.',
   },
+  [ROUTES.methodology]: {
+    title: 'Price levels lab — SpotSteer',
+    description:
+      'Compare statistical methods for labelling day-ahead electricity hours cheap, average or expensive across European bidding zones.',
+  },
   [ROUTES.privacy]: {
     title: 'Privacy — SpotSteer',
     description: 'What personal data SpotSteer collects, why, and how to have it removed.',
@@ -45,7 +50,8 @@ function setAttr(selector: string, attr: string, value: string) {
 
 export function usePageMeta(path: string) {
   useEffect(() => {
-    const meta = META[path];
+    const isLabSubpath = path.startsWith(`${ROUTES.methodology}/`);
+    const meta = META[path] ?? (isLabSubpath ? META[ROUTES.methodology] : undefined);
     document.title = meta?.title ?? META[ROUTES.home].title;
     setAttr('meta[name="description"]', 'content', (meta ?? META[ROUTES.home]).description);
     // An unknown path renders the landing page, so it points there rather than at itself.
@@ -56,6 +62,6 @@ export function usePageMeta(path: string) {
       canonical.rel = 'canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href = SITE.origin + (meta ? path : ROUTES.home);
+    canonical.href = SITE.origin + (meta ? (isLabSubpath ? ROUTES.methodology : path) : ROUTES.home);
   }, [path]);
 }

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Accordion } from './Accordion';
 import { ArrowRight } from './icons';
-import { METHODOLOGY_URL } from '../config/site';
+import { ROUTES } from '../config/site';
 
 const FAQ: { q: string; a: ReactNode; link?: { href: string; label: string } }[] = [
   {
@@ -11,7 +11,7 @@ const FAQ: { q: string; a: ReactNode; link?: { href: string; label: string } }[]
         Every hour is compared with the prices of the same day and the day before in its zone: the
         cheapest 30 % count as cheap, the most expensive 30 % as expensive. Looking back only two days
         keeps the colours in step with the current price level. Our{' '}
-        <a className="sb-text-link" href={METHODOLOGY_URL} target="_blank" rel="noopener noreferrer">
+        <a className="sb-text-link" href={ROUTES.methodology}>
           methodology
         </a>{' '}
         compares it with the other approaches we tested.

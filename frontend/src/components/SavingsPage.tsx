@@ -1,7 +1,7 @@
 import { Page } from './Page';
 import { SavingsCalculator } from './SavingsCalculator';
 import { IndividualSavings } from './IndividualSavings';
-import { METHODOLOGY_URL } from '../config/site';
+import { ROUTES } from '../config/site';
 
 export function SavingsPage() {
   return (
@@ -14,7 +14,7 @@ export function SavingsPage() {
             Two views of the same question. The estimator gives you a yearly figure from what you run
             at home. The breakdown below takes today&apos;s prices in your zone and shows when each
             appliance would be cheapest to start. Our{' '}
-            <a className="sb-text-link" href={METHODOLOGY_URL} target="_blank" rel="noopener noreferrer">
+            <a className="sb-text-link" href={ROUTES.methodology}>
               methodology
             </a>{' '}
             explains how both are worked out.

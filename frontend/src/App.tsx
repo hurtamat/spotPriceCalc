@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Hero, Claims } from './components/Hero';
 import { PriceSection } from './components/PriceSection';
 import { SavingsTeaser } from './components/SavingsTeaser';
@@ -14,6 +15,11 @@ import { useScrollReveal } from './hooks/useScrollReveal';
 import { usePageMeta } from './hooks/usePageMeta';
 import { HomeAssistantPage } from './components/homeAssistant/HomeAssistantPage';
 
+// Lazy so the Price levels lab code stays out of the landing page bundle.
+const MethodologyPage = lazy(() =>
+  import('./components/methodology/MethodologyPage').then((m) => ({ default: m.MethodologyPage })),
+);
+
 // Path routing without a router dependency, a handful of static pages is not worth react-router.
 
 export default function App() {
@@ -27,6 +33,13 @@ export default function App() {
   // the brand plus where you are.
   usePageMeta(path);
   if (path === ROUTES.homeAssistant) return <HomeAssistantPage />;
+  if (path === ROUTES.methodology || path.startsWith(`${ROUTES.methodology}/`)) {
+    return (
+      <Suspense fallback={<Page><div className="sb-lab-state">Loading Price levels lab…</div></Page>}>
+        <MethodologyPage initialPath={path} />
+      </Suspense>
+    );
+  }
   if (path === ROUTES.shelly) return <ShellyWizard />;
   if (path === ROUTES.savings) return <SavingsPage />;
   if (path === ROUTES.privacy) return <LegalPage kind="privacy" />;

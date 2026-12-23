@@ -2,8 +2,16 @@ import { useState, type ReactNode } from 'react';
 
 type Item = { q: string; a: ReactNode };
 
-export function Accordion({ items, variant }: { items: Item[]; variant: 'faq' | 'guide' }) {
-  const [open, setOpen] = useState(-1);
+export function Accordion({
+  items,
+  variant,
+  defaultOpen = -1,
+}: {
+  items: Item[];
+  variant: 'faq' | 'guide' | 'lab';
+  defaultOpen?: number;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
     <div className={`sb-acc sb-acc-${variant}`}>
