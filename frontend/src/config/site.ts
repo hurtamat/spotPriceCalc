@@ -50,10 +50,11 @@ export const ROUTES = {
 /**
  * The Price levels lab: a static dashboard comparing the methods for labelling hours cheap / average /
  * expensive (public/methodology, exported from the research project). Opened in its own tab from the
- * FAQ, the price chart and the savings page. Keep the trailing slash: nginx would otherwise answer
- * /methodology with a redirect to its internal port.
+ * FAQ, the price chart and the savings page. Points at the file, not the folder: the Vite dev server
+ * only serves public/ by exact file path (it hands /methodology/ to the SPA), and nginx would answer
+ * a bare /methodology with a redirect to its internal port.
  */
-export const METHODOLOGY_URL = '/methodology/';
+export const METHODOLOGY_URL = '/methodology/index.html';
 
 /**
  * Both repos are public under MIT. index.html and public/llms.txt name them too (static files can't

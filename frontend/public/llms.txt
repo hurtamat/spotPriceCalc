@@ -17,7 +17,7 @@ How it works:
 - [Shelly setup](https://spotsteer.eu/shelly): a wizard that generates a ready-to-paste script for a Shelly plug or relay; the script runs the plan on the device itself.
 - [Home Assistant](https://spotsteer.eu/home-assistant): a custom integration installed through HACS and set up in the UI; drives any device Home Assistant controls.
 - [Savings calculator](https://spotsteer.eu/savings): estimate what spot-price automation saves a household over a year.
-- [Price levels methodology](https://spotsteer.eu/methodology/): how the cheap / expensive cut-offs were chosen, compared with the alternatives tested.
+- [Price levels methodology](https://spotsteer.eu/methodology/index.html): how the cheap / expensive cut-offs were chosen, compared with the alternatives tested.
 
 ## Source code
 

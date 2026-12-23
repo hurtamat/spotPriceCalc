@@ -5,6 +5,7 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+        <UserSecretsId>ddd28db4-f25f-47cb-92a5-4a5e032ef1dd</UserSecretsId>
     </PropertyGroup>
 
     <ItemGroup>
